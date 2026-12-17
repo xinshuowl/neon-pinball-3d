@@ -1,0 +1,43 @@
+node_modules/
+dist/
+.vite/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+/tmp/
+
+# Local QA captures; keep fixtures read by the art and promo build scripts.
+/artifacts/*
+!/artifacts/cadet-frame.png
+!/artifacts/classic-hd-live.png
+!/artifacts/flight-mobile.png
+!/artifacts/flight-showcase.png
+!/artifacts/game-desktop.png
+
+# Generated promo exports are attached to GitHub Releases.
+/promo/release/
+/promo/work/*
+!/promo/work/flight-replay.json.gz
+!/promo/work/master-audio.wav
+!/promo/work/project-fx.json
+!/promo/work/scout.json
+!/promo/work/sound-cues.json
+!/promo/work/cover-shots/
+/promo/work/cover-shots/*
+!/promo/work/cover-shots/table-0.png
+!/promo/work/cover-shots/table-4.png
+
+# Keep the original inputs needed to recomposite the two promo covers.
+/output/*
+!/output/imagegen/
+/output/imagegen/*
+!/output/imagegen/chrome-stock.png
+!/output/imagegen/earth-stock.png
+!/output/imagegen/封面素材提示词.txt

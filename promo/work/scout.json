@@ -1,0 +1,29 @@
+{
+  "frames": 23998,
+  "statuses": {
+    "intro": 48,
+    "loading": 116,
+    "ready": 972,
+    "live": 21954,
+    "drain": 668,
+    "transfer": 240
+  },
+  "events": {
+    "launch": 6,
+    "bumper": 108,
+    "target": 64,
+    "flip": 88,
+    "return": 86,
+    "sling": 48,
+    "select": 12,
+    "ramp": 18,
+    "accept": 4,
+    "portal": 20,
+    "drain": 4,
+    "complete": 2,
+    "flag": 90,
+    "kick": 2
+  },
+  "score": 1028750,
+  "balls": 3
+}

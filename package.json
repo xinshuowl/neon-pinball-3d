@@ -1,0 +1,17 @@
+{
+  "name": "neon-pinball-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node scripts/test-physics.mjs && node scripts/test-flight.mjs && node scripts/test-xp-pack.mjs && node scripts/test-xp-theme.mjs && node scripts/test-xp-mixer.mjs && node scripts/test-xp-wave-mix.mjs && node scripts/test-xp-buffered.mjs",
+    "test:3d": "python scripts/check-rog.py",
+    "test:art": "python scripts/check-flight-art.py",
+    "test:focus": "python scripts/check-competition.py",
+    "test:sound": "python scripts/check-flight-sound.py",
+    "test:xp": "python scripts/check-flight-xp.py",
+    "test:live": "python scripts/check-flight-live.py"
+  }
+}

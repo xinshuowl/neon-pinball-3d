@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 196" fill-rule="evenodd" role="img" aria-label="Space Cadet">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".64" stop-color="#f5f8fc"/><stop offset="1" stop-color="#bdcfe8"/></linearGradient>
+    <g id="s"><path d="M8 0H51L48 14H16V21H43L50 28V52L42 60H0L3 46H34V39H7L0 32V8Z"/></g>
+    <g id="p"><path d="M0 0H43L51 8V33L43 41H17V60H0ZM17 14V27H34V14Z"/></g>
+    <g id="a"><path d="M0 60L16 0H44L60 60H42L40 50H19L17 60ZM22 37H37L31 14H28Z"/></g>
+    <g id="c"><path d="M10 0H51L48 15H19L17 17V43L19 45H51L48 60H10L0 50V10Z"/></g>
+    <g id="e"><path d="M0 0H49L46 14H17V23H44L41 36H17V46H49L46 60H0Z"/></g>
+    <g id="d"><path d="M0 0H38L52 14V46L38 60H0ZM17 15V45H30L35 40V20L30 15Z"/></g>
+    <g id="t"><path d="M3 0H57L54 15H37V60H19V15H0Z"/></g>
+    <g id="type" transform="translate(46 33) skewX(-13)">
+      <use href="#s"/><use href="#p" x="57"/><use href="#a" x="107"/><use href="#c" x="170"/><use href="#e" x="226"/>
+      <g transform="translate(4 69)"><use href="#c"/><use href="#a" x="50"/><use href="#d" x="115"/><use href="#e" x="174"/><use href="#t" x="227"/></g>
+    </g>
+  </defs>
+  <path d="M31 127Q91 171 254 110Q336 80 335 52Q354 95 215 149Q92 197 5 175Z" fill="#fa732f"/>
+  <use href="#type" transform="translate(-2 6)" fill="#3c526b" stroke="#071123" stroke-width="7"/>
+  <use href="#type" fill="url(#shell)" stroke="#071123" stroke-width="4" paint-order="stroke"/>
+  <path d="M7 178Q154 167 297 81Q153 186 4 188Z" fill="#ff9542"/>
+  <path d="M262 22L270 1L271 21L291 24L270 28L262 52L261 29L239 26Z" fill="#ffac51"/>
+  <path d="M51 24L215 20L236 24L50 28Z" fill="#ff8b3d"/>
+</svg>

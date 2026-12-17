@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070913" />
+    <meta name="description" content="霓虹赛博风格的三维弹球游戏" />
+    <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
+    <title>NEON CIRCUIT · 三维弹球</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="NEON CIRCUIT 三维弹球游戏">
+      <canvas id="game" aria-label="三维弹球游戏画面"></canvas>
+
+      <div class="screen-grain" aria-hidden="true"></div>
+      <div class="corner-frame corner-frame--tl" aria-hidden="true"></div>
+      <div class="corner-frame corner-frame--tr" aria-hidden="true"></div>
+      <div class="corner-frame corner-frame--bl" aria-hidden="true"></div>
+      <div class="corner-frame corner-frame--br" aria-hidden="true"></div>
+
+      <header class="hud-top" aria-label="游戏状态">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-copy"><strong>NEON<span>CIRCUIT</span></strong><small>PINBALL // 3D</small></span>
+        </div>
+
+        <div class="score-display">
+          <span class="hud-label">SCORE <em>得分</em></span>
+          <strong id="score" class="digit-display" aria-live="polite">000000</strong>
+          <span class="score-underline" aria-hidden="true"></span>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat-item stat-best"><span class="hud-label">BEST <em>最高分</em></span><strong id="best">000000</strong></div>
+          <div class="stat-item"><span class="hud-label">BALLS <em>剩余</em></span><strong id="balls">03</strong></div>
+          <div class="stat-item"><span class="hud-label">MULTI <em>倍率</em></span><strong id="multiplier">×1</strong></div>
+        </div>
+      </header>
+
+      <div class="hud-side-label" aria-hidden="true">SYSTEM // ONLINE <span>•</span> ARCADE 001</div>
+      <div class="hud-side-label hud-side-label--right" aria-hidden="true">HIGH VOLTAGE <span>•</span> KEEP PLAYING</div>
+
+      <section id="start-screen" class="overlay overlay--start" aria-labelledby="start-title">
+        <div class="intro-panel">
+          <div class="panel-topline"><span class="pulse-dot"></span> ARCADE SYSTEM INITIALIZED <span class="panel-index">01 / 03</span></div>
+          <p class="eyebrow">ENTER THE MACHINE / 进入赛博弹球世界</p>
+          <h1 id="start-title">NEON<br /><span>PINBALL</span><b class="title-cursor" aria-hidden="true">_</b></h1>
+          <p class="intro-copy">点亮电路，击中目标，让每一次弹射都划破霓虹。</p>
+          <button id="start-button" class="primary-button" type="button"><span>开始游戏</span><small>START GAME</small><b aria-hidden="true">↗</b></button>
+          <div class="intro-meta"><span>3D ARCADE EXPERIENCE</span><span>READY TO LAUNCH ↗</span></div>
+        </div>
+        <div class="intro-aside" aria-hidden="true"><span>PRESS START</span><i></i><span>01</span></div>
+      </section>
+
+      <section id="game-over" class="overlay overlay--game-over" aria-labelledby="game-over-title" hidden>
+        <div class="end-panel">
+          <p class="eyebrow">RUN COMPLETE / 本局结束</p>
+          <h2 id="game-over-title">GAME<span>OVER</span></h2>
+          <div class="end-score"><span>FINAL SCORE / 最终得分</span><strong id="final-score">000000</strong></div>
+          <p class="end-best">PERSONAL BEST <strong id="final-best">000000</strong></p>
+          <button id="restart-button" class="primary-button" type="button"><span>再玩一次</span><small>PLAY AGAIN</small><b aria-hidden="true">↗</b></button>
+        </div>
+      </section>
+
+      <div class="bottom-interface">
+        <div class="keyboard-guide" aria-label="键盘操作说明"><span class="guide-heading">CONTROLS <em>操作说明</em></span><span><kbd>A</kbd><kbd>←</kbd> 左挡板</span><span><kbd>D</kbd><kbd>→</kbd> 右挡板</span><span><kbd>SPACE</kbd> 蓄力发射</span></div>
+        <div class="game-status" id="game-status" aria-live="polite">READY // 等待启动</div>
+      </div>
+
+      <div class="touch-controls" aria-label="游戏操作按钮">
+        <button id="left-button" class="flipper-button flipper-button--left" type="button" aria-label="控制左挡板"><span class="control-icon">◀</span><span>LEFT</span></button>
+        <button id="right-button" class="flipper-button flipper-button--right" type="button" aria-label="控制右挡板"><span class="control-icon">▶</span><span>RIGHT</span></button>
+        <div class="launch-group">
+          <div class="charge-track" aria-label="发射蓄力"><span class="charge-label">POWER</span><div class="charge-bar"><div id="charge-fill"></div></div></div>
+          <button id="launch-button" class="launch-button" type="button" aria-label="按住蓄力，松开发射"><span class="launch-arrow" aria-hidden="true">↑</span><span>LAUNCH</span></button>
+        </div>
+      </div>
+
+      <div class="utility-buttons" aria-label="设置">
+        <button id="sound-button" class="utility-button" type="button" aria-label="切换声音" title="切换声音">♪</button>
+        <button id="camera-button" class="utility-button" type="button" aria-label="切换镜头" title="切换镜头">◈</button>
+      </div>
+    </main>
+    <script type="importmap">
+      {"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

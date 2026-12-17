@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#040914" />
+    <title>太空军校生 · SPACE CADET / 3D</title>
+    <link rel="icon" href="/public/favicon.svg" />
+    <link rel="stylesheet" href="/src/rog.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="sky" aria-hidden="true"></div>
+    <main id="game">
+      <div id="field">
+        <canvas
+          id="stage"
+          tabindex="0"
+          aria-label="三维弹球台。Z 和斜杠操纵挡板，长按空格蓄力，松开发射。"
+        ></canvas>
+      </div>
+      <header class="brand">
+        <h1><img src="/public/flight-logo.svg" alt="Space Cadet" /><span>太空军校生</span></h1>
+      </header>
+      <nav class="tools" aria-label="机台设置">
+        <button id="view" type="button" aria-label="竞技视角，切换视角" title="切换视角 (C)">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
+            <circle cx="12" cy="13" r="4" /></svg
+          ><span>竞技视角</span
+          ><svg class="swap" viewBox="0 0 24 24"><path d="m14 5 4 4-4 4M4 9h14m-8 10-4-4 4-4m10 4H6" /></svg>
+        </button>
+        <button id="sound" type="button" aria-label="静音" aria-pressed="false" title="静音 (M)">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3z" />
+            <path class="audible" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+            <path class="muted" d="m16 9 6 6m-6 0 6-6" />
+          </svg>
+        </button>
+        <button id="soundMode" type="button" aria-haspopup="dialog" aria-label="音效来源：重制音效" title="音效来源" disabled>音效</button>
+        <a href="cadet-2d.html" title="经典 2D 球台" aria-label="经典 2D 球台"
+          ><span>经典</span> 2D<svg viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></svg
+        ></a>
+      </nav>
+      <section class="instruments" aria-label="飞行控制台" id="telemetry">
+        <div class="readout">
+          <div class="eyebrow"><span>得分</span><span id="player">PLAYER 01</span></div>
+          <output id="score" aria-label="当前分数">00000000</output>
+          <div class="balls">
+            <span>球次</span><span class="orbs" aria-hidden="true"><i></i><i></i><i></i></span
+            ><b id="ballNo">1 / 3</b><span id="extra"></span><b id="multiplier">×1</b>
+          </div>
+        </div>
+        <div class="career">
+          <svg class="medal" viewBox="0 0 58 45" aria-hidden="true">
+            <path fill="#ef8b3c" d="M0 8h16l5 5H6zm58 0H42l-5 5h15zM7 16h10l4 5h-9zm44 0H41l-4 5h9z" />
+            <path d="M29 2 42 9v17L29 39 16 26V9Z" fill="#38271c" stroke="#ffbb6a" stroke-width="2.2" />
+            <path fill="#ffcc83" d="m29 8 8 17-8-5-8 5zm-6 18 6-3 6 3-6 6Z" />
+          </svg>
+          <div class="career-copy">
+            <div class="eyebrow"><span id="rank">军校生</span><span id="rankValue">0 / 18</span></div>
+            <div class="gauge" id="progress" aria-label="晋升进度"></div>
+          </div>
+        </div>
+        <section class="mission" aria-label="当前任务" aria-live="polite" aria-atomic="true">
+          <div class="eyebrow">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8" />
+              <path d="M12 1v6m0 10v6M1 12h6m10 0h6" />
+              <circle cx="12" cy="12" r="1" /></svg
+            >任务中心
+          </div>
+          <h2 id="missionName">等待发射</h2>
+          <p id="instruction">正在连接球台…</p>
+        </section>
+        <div class="supply">
+          <div class="eyebrow">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 20H5V3h10v17H9m-5 0h12M8 7h4m3 3h2l2 2v5a1.5 1.5 0 0 0 3 0V8l-4-4" /></svg
+            ><span>燃料</span><span id="fuelValue">—</span>
+          </div>
+          <div class="gauge" id="fuel" aria-label="剩余燃料"></div>
+        </div>
+        <div id="reward" role="status"></div>
+      </section>
+      <aside class="controls" aria-label="操作说明">
+        <div class="legend"><span>操作指南</span><i></i></div>
+        <div class="line"><kbd>Z</kbd><kbd>/</kbd><span>左 / 右挡板</span></div>
+        <div class="line"><kbd class="space">SPACE</kbd><span>蓄力发射</span></div>
+        <button class="line" id="restart" type="button" aria-label="新局" title="重新开始 (F2)">
+          <kbd>F2</kbd><span>新局</span
+          ><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></svg>
+        </button>
+      </aside>
+      <div id="statusBar"><i></i><span id="state" role="status">正在连接球台…</span></div>
+      <div id="pad" aria-label="触控操作">
+        <button data-code="KeyZ" aria-label="左挡板">
+          <svg viewBox="0 0 24 24"><path d="M19 8 8 15a3 3 0 1 0 3 4L21 11a2 2 0 0 0-2-3Z" /></svg>左挡板
+        </button>
+        <button data-code="Space" id="launch" aria-label="按住蓄力，松开发射">发射</button>
+        <button data-code="Slash" aria-label="右挡板">
+          右挡板<svg viewBox="0 0 24 24"><path d="m5 8 11 7a3 3 0 1 1-3 4L3 11a2 2 0 0 1 2-3Z" /></svg>
+        </button>
+      </div>
+    </main>
+    <dialog id="audioOptions" aria-labelledby="audioTitle" aria-describedby="audioHelp">
+      <form method="dialog" class="audio-heading">
+        <h2 id="audioTitle">音效来源</h2>
+        <button type="submit" aria-label="关闭音效设置" autofocus>关闭</button>
+      </form>
+      <p id="audioModeLabel">当前：重制音效</p>
+      <p id="audioHelp">选择自备的 Windows XP 弹球 41 个 SOUND*.WAV。背景乐可选 PINBALL.MID 由浏览器合成，或选从 XP 录下的 PINBALL.WAV 保留录音音色（两者都选时优先录音）。可一并选择 WAVEMIX.INF 匹配 XP 设备的混音格式。机械音效仍由游戏事件触发，不叠加合成声。文件只在当前页面使用，不上传；切换时会重开本局。</p>
+      <p id="audioStatus" role="status" aria-atomic="true"></p>
+      <div id="xpWaveProfile" hidden>
+        <label for="waveProfileDevice">XP 音频设备配置</label>
+        <select id="waveProfileDevice"></select>
+        <button id="applyWaveProfile" type="button">应用配置并开新局</button>
+      </div>
+      <div class="audio-actions">
+        <button id="useRemix" type="button" hidden>恢复重制音效</button>
+        <button id="chooseXpWavs" type="button">选择 XP 音效文件</button>
+      </div>
+      <input id="xpWavs" type="file" accept=".wav,.mid,.inf" multiple hidden />
+    </dialog>
+    <script type="module" src="/src/rog-table.js"></script>
+  </body>
+</html>

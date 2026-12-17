@@ -1,0 +1,19 @@
+太空军校生｜B站双比例封面 · 素材提示词
+
+图片 CLI：image_gen.py generate（gpt-image-2，quality=high，--no-augment）。
+只用纯文字生成两个通用素材；项目球台由本地渲染器拍摄。成品的中文排字、球面反射、合成和调色均在本地完成。
+
+01 / chrome-stock.png · 1536 × 1536
+An isolated stock photograph for compositing: a single perfectly round large polished mirror chrome silver metal sphere flying toward the lower left on a solid pure pitch BLACK background. The sphere is just left of center and slightly below the center, its diameter about 50 percent of the square frame, the whole circle fully inside the frame. Extreme shiny crisp curved reflections in the silver, a dramatic broad white studio light strip reflection, rich black bands, blue-white light along upper left and a strong glowing orange reflection along the bottom of the chrome, a small gleaming star glint. From behind the sphere a brilliant flowing curved trail of glowing golden orange light and fine fiery gold sparks sweeps gracefully up to the TOP RIGHT corner, fading to black at the edge. A beautiful clean arc of long exposure energy, no solid flames. Darkest pure black all around the object, no floor, no shadow, no other subjects, no text or symbols. High end photorealistic product still and elegant VFX. Ensure the whole sphere is fully visible, unobscured, sharp edged and spherical.
+
+02 / earth-stock.png · 2048 × 1152
+High resolution stock space photograph from orbit, wide landscape. The sweeping curved edge of Earth is visible ONLY along the lowest 20 percent of frame. Earths curved horizon slants from the very bottom left to higher on the right, dark blue ocean, intricate thin wisps of cloud and very subtle warm city lights on the night side. Brilliant electric blue thin atmospheric rim light. A dazzling little white sunrise with a horizontal cyan lens flare on the planetary edge 55 percent across near bottom. Above is a vast expanse of deep dark midnight ultramarine negative space with a very subtle rich blue milky way dust cloud at top right, a scattering of tiny razor sharp white stars, luminous cerulean blue highlights and nice photographic texture. Beautiful high contrast, cinematic natural realistic HDR, no other planets, no objects, no text, no graphics, no border, restrained and uncluttered.
+
+本地排版 / Windows xp · 三维弹球 · 真3D了！
+首页推荐 4:3：2048 × 1536，机位 0，钢球半径 267 像素。
+个人空间 16:9：2048 × 1152，机位 4，钢球半径 226 像素。
+
+重新合成：保留这两个原始素材（钢球位置和反射按这版素材进行了匹配）。用 Windows 自带的中文字体，在项目目录执行：
+python promo/cover_table.py 0 4
+uv run --no-project --python 3.11 --with pillow --with opencv-python-headless python promo/make_bili_covers.py
+如果只需要重新排版，可跳过第一条命令，直接复用已保存的透明球台图。

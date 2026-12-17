@@ -1,0 +1,3 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+ b=p.chromium.launch();pg=b.new_page(viewport={'width':1920,'height':1080});pg.on('pageerror',lambda e:print(e));pg.on('console',lambda m:print(m.text[:260]) if m.type=='error' else None);pg.goto('http://localhost:5173/cadet-2d.html');f=pg.frames[-1];f.locator('#quality:enabled').wait_for(state='attached',timeout=10000);pg.wait_for_timeout(900);pg.screenshot(path='artifacts/classic-hd.png');print(f.locator('canvas').evaluate('c=>[c.width,c.height,c.clientWidth,c.clientHeight]'));pg.keyboard.down('Space');pg.wait_for_timeout(600);pg.keyboard.up('Space');pg.keyboard.press('z');pg.wait_for_timeout(700);pg.screenshot(path='artifacts/classic-hd-live.png');b.close()
